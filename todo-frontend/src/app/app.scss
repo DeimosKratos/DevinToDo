@@ -1,21 +1,26 @@
 // CSS Custom Properties for theming
 :root {
-  // Light theme colors (WCAG AA compliant)
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8fafc;
-  --bg-tertiary: #f1f5f9;
-  --text-primary: #1e293b;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border-color: #e2e8f0;
-  --border-hover: #cbd5e1;
-  --accent-primary: #3b82f6;
-  --accent-hover: #2563eb;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --danger: #ef4444;
-  --focus-ring: #3b82f6;
-  --shadow: rgba(0, 0, 0, 0.1);
+  // Light theme colors (WCAG AA compliant) - Enhanced elegance
+  --bg-primary: #fafbfc;
+  --bg-secondary: #f1f3f6;
+  --bg-tertiary: #e8ecf2;
+  --bg-card: #ffffff;
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+  --border-color: #d1d9e0;
+  --border-hover: #a0aec0;
+  --border-accent: #e2e8f0;
+  --accent-primary: #4299e1;
+  --accent-hover: #3182ce;
+  --success: #38a169;
+  --warning: #ed8936;
+  --danger: #e53e3e;
+  --focus-ring: #4299e1;
+  --shadow: rgba(0, 0, 0, 0.08);
+  --shadow-lg: rgba(0, 0, 0, 0.15);
+  --sidebar-bg: #f7fafc;
+  --sidebar-border: #e2e8f0;
 }
 
 [data-theme="dark"] {
@@ -247,13 +252,14 @@
 // Sidebar
 .sidebar {
   width: 280px;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+  background-color: var(--sidebar-bg);
+  border: 2px solid var(--sidebar-border);
+  border-radius: 16px;
   padding: 1.5rem;
   height: fit-content;
   position: sticky;
   top: calc(120px + 2rem);
+  box-shadow: 0 4px 12px var(--shadow);
 }
 
 .sidebar-nav {
@@ -436,10 +442,11 @@
 
 // Todo list
 .todo-list-container {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 2px 8px var(--shadow);
 }
 
 .todo-list {
@@ -477,24 +484,32 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 1rem;
-  border-bottom: 1px solid var(--border-color);
+  padding: 1.25rem;
+  margin-bottom: 0.75rem;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
   position: relative;
-  min-height: 60px;
+  min-height: 70px;
+  background-color: var(--bg-card);
+  box-shadow: 0 2px 4px var(--shadow);
 
   &:last-child {
-    border-bottom: none;
+    margin-bottom: 0;
   }
 
   &:hover {
-    background-color: var(--bg-tertiary);
+    background-color: var(--bg-secondary);
+    border-color: var(--accent-primary);
+    box-shadow: 0 4px 8px var(--shadow);
+    transform: translateY(-1px);
   }
 
   &.selected {
     background-color: var(--accent-primary);
     color: white;
+    border-color: var(--accent-primary);
 
     .todo-meta {
       color: rgba(255, 255, 255, 0.8);
@@ -503,11 +518,13 @@
 
   &.completed {
     opacity: 0.7;
+    background-color: var(--bg-tertiary);
   }
 
   &.dragging {
     opacity: 0.5;
     transform: rotate(2deg);
+    box-shadow: 0 8px 16px var(--shadow-lg);
   }
 }
 
@@ -515,25 +532,29 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   color: var(--text-muted);
   cursor: grab;
-  border-radius: 4px;
+  border-radius: 6px;
   transition: all 0.2s ease;
+  margin-left: auto;
+  margin-right: 0.5rem;
 
   &:hover {
     background-color: var(--bg-tertiary);
     color: var(--text-primary);
+    transform: scale(1.1);
   }
 
   &:active {
     cursor: grabbing;
+    transform: scale(0.95);
   }
 
   svg {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
   }
 }
 
@@ -751,12 +772,14 @@
 
 // Add todo section
 .add-todo-section {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 1.5rem;
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem;
   position: sticky;
   bottom: 2rem;
+  box-shadow: 0 4px 16px var(--shadow-lg);
+  border-top: 4px solid var(--accent-primary);
 }
 
 .add-todo-form {
@@ -767,10 +790,13 @@
 
 .input-container {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .todo-input {
-  width: 100%;
+  flex: 1;
   padding: 1rem;
   border: 2px solid var(--border-color);
   border-radius: 8px;
@@ -787,6 +813,52 @@
 
   &::placeholder {
     color: var(--text-muted);
+  }
+}
+
+.triangle-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: var(--accent-primary);
+  border: 2px solid var(--accent-primary);
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover:not(:disabled) {
+    background-color: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px var(--shadow);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px var(--shadow);
+  }
+
+  &:disabled {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover:not(:disabled) svg {
+    transform: scale(1.1);
   }
 }
 

@@ -271,18 +271,6 @@
                (cdkDragStarted)="onDragStart(todo.id)"
                (cdkDragEnded)="onDragEnd()">
             
-            <div class="drag-handle" 
-                 *ngIf="sortBy() === 'custom' && !todo.completed"
-                 cdkDragHandle
-                 aria-label="Drag to reorder"
-                 tabindex="-1">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-              </svg>
-            </div>
-            
             <div class="todo-checkbox-container">
               <input 
                 type="checkbox"
@@ -313,6 +301,21 @@
                   {{ todo.priority }}
                 </div>
               </div>
+            </div>
+
+            <div class="drag-handle" 
+                 *ngIf="sortBy() === 'custom' && !todo.completed"
+                 cdkDragHandle
+                 aria-label="Drag to reorder"
+                 tabindex="-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="9" cy="12" r="1"></circle>
+                <circle cx="15" cy="12" r="1"></circle>
+                <circle cx="9" cy="6" r="1"></circle>
+                <circle cx="15" cy="6" r="1"></circle>
+                <circle cx="9" cy="18" r="1"></circle>
+                <circle cx="15" cy="18" r="1"></circle>
+              </svg>
             </div>
 
             <button class="delete-btn"
@@ -411,8 +414,17 @@
             placeholder="Add a new todo..."
             class="todo-input"
             aria-describedby="todo-input-help">
+          <button 
+            class="triangle-add-btn"
+            (click)="addTodo()"
+            [disabled]="!newTodoText().trim()"
+            [attr.aria-label]="newTodoText().trim() ? 'Add todo: ' + newTodoText() : 'Add todo (enter text first)'">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="8,5 19,12 8,19"></polygon>
+            </svg>
+          </button>
           <div id="todo-input-help" class="sr-only">
-            Press Enter or click Add button to create a new todo item
+            Press Enter, click the triangle, or click Add button to create a new todo item
           </div>
         </div>
         
