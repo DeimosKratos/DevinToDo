@@ -1,0 +1,536 @@
+<div class="todo-app" [attr.data-theme]="theme()" role="main" aria-label="Todo Application">
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="header-content">
+      <!-- Profile Button -->
+      <div class="profile-section">
+        <button 
+          class="profile-btn"
+          (click)="toggleProfileDropdown()"
+          [class.active]="showProfileDropdown()"
+          [attr.aria-expanded]="showProfileDropdown()"
+          aria-haspopup="true"
+          aria-label="User profile menu for Kratos">
+          <div class="profile-avatar" aria-hidden="true">K</div>
+          <span class="profile-name">Kratos</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6,9 12,15 18,9"></polyline>
+          </svg>
+        </button>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown" 
+             [class.show]="showProfileDropdown()"
+             role="menu"
+             [attr.aria-hidden]="!showProfileDropdown()">
+          <button class="dropdown-item" role="menuitem" tabindex="0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            Settings
+          </button>
+          <button class="dropdown-item" role="menuitem" tabindex="0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16,17 21,12 16,7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Theme Toggle -->
+      <div class="theme-toggle" role="group" aria-label="Theme selection">
+        <button 
+          class="theme-btn"
+          [class.active]="theme() === 'light'"
+          (click)="setTheme('light')"
+          aria-label="Switch to light theme"
+          [attr.aria-pressed]="theme() === 'light'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <button 
+          class="theme-btn"
+          [class.active]="theme() === 'dark'"
+          (click)="setTheme('dark')"
+          aria-label="Switch to dark theme"
+          [attr.aria-pressed]="theme() === 'dark'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button 
+          class="theme-btn"
+          [class.active]="theme() === 'auto'"
+          (click)="setTheme('auto')"
+          aria-label="Switch to auto theme (follows system preference)"
+          [attr.aria-pressed]="theme() === 'auto'">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Sidebar -->
+    <aside class="sidebar" role="navigation" aria-label="Todo filters">
+      <nav class="sidebar-nav">
+        <h2 class="sidebar-title">Filters</h2>
+        <ul class="filter-list" role="list">
+          <li role="listitem">
+            <button 
+              class="filter-btn"
+              [class.active]="sidebarFilter() === 'all'"
+              (click)="setSidebarFilter('all')"
+              [attr.aria-pressed]="sidebarFilter() === 'all'"
+              aria-label="Show all todos">
+              <svg class="filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 12h18m-9-9v18"></path>
+              </svg>
+              <span class="filter-text">All</span>
+              <span class="filter-count" [attr.aria-label]="getSidebarFilterCount('all') + ' total todos'">
+                {{ getSidebarFilterCount('all') }}
+              </span>
+            </button>
+          </li>
+          <li role="listitem">
+            <button 
+              class="filter-btn"
+              [class.active]="sidebarFilter() === 'scheduled'"
+              (click)="setSidebarFilter('scheduled')"
+              [attr.aria-pressed]="sidebarFilter() === 'scheduled'"
+              aria-label="Show scheduled todos (with due dates)">
+              <svg class="filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span class="filter-text">Scheduled</span>
+              <span class="filter-count" [attr.aria-label]="getSidebarFilterCount('scheduled') + ' scheduled todos'">
+                {{ getSidebarFilterCount('scheduled') }}
+              </span>
+            </button>
+          </li>
+          <li role="listitem">
+            <button 
+              class="filter-btn"
+              [class.active]="sidebarFilter() === 'unscheduled'"
+              (click)="setSidebarFilter('unscheduled')"
+              [attr.aria-pressed]="sidebarFilter() === 'unscheduled'"
+              aria-label="Show unscheduled todos (without due dates)">
+              <svg class="filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12,6 12,12 16,14"></polyline>
+              </svg>
+              <span class="filter-text">Unscheduled</span>
+              <span class="filter-count" [attr.aria-label]="getSidebarFilterCount('unscheduled') + ' unscheduled todos'">
+                {{ getSidebarFilterCount('unscheduled') }}
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Content Area -->
+    <div class="content-area">
+      <!-- Todo List Section -->
+      <section class="todo-section" aria-label="Todo list management">
+      <!-- Sort Controls -->
+      <div class="sort-controls" role="toolbar" aria-label="Sort and filter options">
+        <div class="sort-buttons" role="group" aria-label="Sort options">
+          <button 
+            class="sort-btn"
+            [class.active]="sortBy() === 'created_at'"
+            (click)="setSortBy('created_at')"
+            [attr.aria-pressed]="sortBy() === 'created_at'"
+            aria-label="Sort by date added">
+            Date Added
+            <svg *ngIf="sortBy() === 'created_at'" 
+                 class="sort-icon" 
+                 [class.desc]="sortOrder() === 'desc'" 
+                 viewBox="0 0 24 24" 
+                 fill="none" 
+                 stroke="currentColor" 
+                 stroke-width="2"
+                 aria-hidden="true">
+              <polyline points="6,9 12,15 18,9"></polyline>
+            </svg>
+          </button>
+          <button 
+            class="sort-btn"
+            [class.active]="sortBy() === 'priority'"
+            (click)="setSortBy('priority')"
+            [attr.aria-pressed]="sortBy() === 'priority'"
+            aria-label="Sort by priority">
+            Priority
+            <svg *ngIf="sortBy() === 'priority'" 
+                 class="sort-icon" 
+                 [class.desc]="sortOrder() === 'desc'" 
+                 viewBox="0 0 24 24" 
+                 fill="none" 
+                 stroke="currentColor" 
+                 stroke-width="2"
+                 aria-hidden="true">
+              <polyline points="6,9 12,15 18,9"></polyline>
+            </svg>
+          </button>
+          <button 
+            class="sort-btn"
+            [class.active]="sortBy() === 'due_date'"
+            (click)="setSortBy('due_date')"
+            [attr.aria-pressed]="sortBy() === 'due_date'"
+            aria-label="Sort by due date">
+            Due Date
+            <svg *ngIf="sortBy() === 'due_date'" 
+                 class="sort-icon" 
+                 [class.desc]="sortOrder() === 'desc'" 
+                 viewBox="0 0 24 24" 
+                 fill="none" 
+                 stroke="currentColor" 
+                 stroke-width="2"
+                 aria-hidden="true">
+              <polyline points="6,9 12,15 18,9"></polyline>
+            </svg>
+          </button>
+          <button 
+            class="sort-btn"
+            [class.active]="sortBy() === 'custom'"
+            (click)="setSortBy('custom')"
+            [attr.aria-pressed]="sortBy() === 'custom'"
+            aria-label="Custom sort order (drag and drop to reorder)">
+            Custom
+            <svg *ngIf="sortBy() === 'custom'" 
+                 class="sort-icon" 
+                 viewBox="0 0 24 24" 
+                 fill="none" 
+                 stroke="currentColor" 
+                 stroke-width="2"
+                 aria-hidden="true">
+              <path d="M3 12h18m-9-9v18"></path>
+            </svg>
+          </button>
+        </div>
+        
+        <!-- Show Completed Toggle -->
+        <button 
+          class="toggle-completed-btn"
+          [class.active]="showCompleted()"
+          (click)="showCompleted.set(!showCompleted())"
+          [attr.aria-pressed]="showCompleted()"
+          aria-label="Toggle visibility of completed todos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="9,11 12,14 22,4"></polyline>
+            <path d="M21,12v7a2,2 0 0,1 -2,2H5a2,2 0 0,1 -2,-2V5a2,2 0 0,1 2,-2h11"></path>
+          </svg>
+          Show Completed
+        </button>
+      </div>
+
+      <!-- Todo List -->
+      <div class="todo-list-container">
+        <div class="todo-list" 
+             [class.has-selection]="selectedTodoId()"
+             role="list"
+             aria-label="Todo items"
+             cdkDropList
+             (cdkDropListDropped)="onTodoDrop($event)"
+             [cdkDropListDisabled]="sortBy() !== 'custom'">
+          
+          <!-- Active Todos -->
+          <div *ngFor="let todo of filteredTodos(); trackBy: trackByTodoId; let i = index" 
+               class="todo-item"
+               [class.selected]="selectedTodoId() === todo.id"
+               [class.completed]="todo.completed"
+               [class.dragging]="isDragging() && draggedTodoId() === todo.id"
+               (click)="selectTodo(todo.id)"
+               (keydown)="onTodoKeydown($event, todo)"
+               role="listitem"
+               tabindex="0"
+               [attr.aria-label]="getTodoAriaLabel(todo)"
+               cdkDrag
+               [cdkDragDisabled]="sortBy() !== 'custom' || todo.completed"
+               (cdkDragStarted)="onDragStart(todo.id)"
+               (cdkDragEnded)="onDragEnd()">
+            
+            <div class="drag-handle" 
+                 *ngIf="sortBy() === 'custom' && !todo.completed"
+                 cdkDragHandle
+                 aria-label="Drag to reorder"
+                 tabindex="-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </div>
+            
+            <div class="todo-checkbox-container">
+              <input 
+                type="checkbox"
+                [checked]="todo.completed"
+                (change)="toggleTodo(todo)"
+                (click)="$event.stopPropagation()"
+                class="todo-checkbox"
+                [id]="'todo-checkbox-' + todo.id"
+                [attr.aria-describedby]="'todo-content-' + todo.id">
+              <label [for]="'todo-checkbox-' + todo.id" class="checkbox-custom" aria-hidden="true"></label>
+            </div>
+            
+            <div class="todo-content" [id]="'todo-content-' + todo.id">
+              <div class="todo-text" [class.strike-through]="todo.completed">
+                {{ todo.text }}
+              </div>
+              <div class="todo-meta" *ngIf="todo.due_date || todo.priority" aria-label="Todo details">
+                <span *ngIf="todo.due_date" 
+                      class="todo-date"
+                      [attr.aria-label]="'Due date: ' + formatDate(todo.due_date)">
+                  {{ formatDate(todo.due_date) }}
+                </span>
+                <div class="priority-indicator" 
+                     *ngIf="todo.priority"
+                     [style.background-color]="getPriorityColor(todo.priority)"
+                     [attr.aria-label]="getPriorityLabel(todo.priority)"
+                     [attr.title]="getPriorityLabel(todo.priority)">
+                  {{ todo.priority }}
+                </div>
+              </div>
+            </div>
+
+            <button class="delete-btn"
+                    (click)="deleteTodo(todo.id); $event.stopPropagation()"
+                    [attr.aria-label]="'Delete todo: ' + todo.text"
+                    tabindex="0">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="3,6 5,6 21,6"></polyline>
+                <path d="M19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Completed Todos (when shown) -->
+          <div *ngIf="showCompleted() && completedTodos().length > 0" class="completed-section">
+            <div class="completed-header" role="heading" aria-level="3">Completed Tasks</div>
+            <div *ngFor="let todo of completedTodos(); trackBy: trackByTodoId" 
+                 class="todo-item completed"
+                 [class.selected]="selectedTodoId() === todo.id"
+                 (click)="selectTodo(todo.id)"
+                 (keydown)="onTodoKeydown($event, todo)"
+                 role="listitem"
+                 tabindex="0"
+                 [attr.aria-label]="getTodoAriaLabel(todo)">
+              
+              <div class="todo-checkbox-container">
+                <input 
+                  type="checkbox"
+                  [checked]="todo.completed"
+                  (change)="toggleTodo(todo)"
+                  (click)="$event.stopPropagation()"
+                  class="todo-checkbox"
+                  [id]="'todo-checkbox-' + todo.id"
+                  [attr.aria-describedby]="'todo-content-' + todo.id">
+                <label [for]="'todo-checkbox-' + todo.id" class="checkbox-custom" aria-hidden="true"></label>
+              </div>
+              
+              <div class="todo-content" [id]="'todo-content-' + todo.id">
+                <div class="todo-text strike-through">
+                  {{ todo.text }}
+                </div>
+                <div class="todo-meta" *ngIf="todo.due_date || todo.priority" aria-label="Todo details">
+                  <span *ngIf="todo.due_date" 
+                        class="todo-date"
+                        [attr.aria-label]="'Due date: ' + formatDate(todo.due_date)">
+                    {{ formatDate(todo.due_date) }}
+                  </span>
+                  <div class="priority-indicator" 
+                       *ngIf="todo.priority"
+                       [style.background-color]="getPriorityColor(todo.priority)"
+                       [attr.aria-label]="getPriorityLabel(todo.priority)"
+                       [attr.title]="getPriorityLabel(todo.priority)">
+                    {{ todo.priority }}
+                  </div>
+                </div>
+              </div>
+
+              <button class="delete-btn"
+                      (click)="deleteTodo(todo.id); $event.stopPropagation()"
+                      [attr.aria-label]="'Delete completed todo: ' + todo.text"
+                      tabindex="0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="3,6 5,6 21,6"></polyline>
+                  <path d="M19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div *ngIf="filteredTodos().length === 0 && (!showCompleted() || completedTodos().length === 0)" 
+               class="empty-state"
+               role="status"
+               aria-live="polite">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="9,11 12,14 22,4"></polyline>
+              <path d="M21,12v7a2,2 0 0,1 -2,2H5a2,2 0 0,1 -2,-2V5a2,2 0 0,1 2,-2h11"></path>
+            </svg>
+            <h3>No todos yet</h3>
+            <p>Add your first todo below to get started!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <!-- Add Todo Section -->
+      <section class="add-todo-section" aria-label="Add new todo">
+      <div class="add-todo-form">
+        <div class="input-container">
+          <label for="new-todo-input" class="sr-only">Enter new todo text</label>
+          <input 
+            type="text"
+            id="new-todo-input"
+            [(ngModel)]="newTodoText"
+            (keypress)="onKeyPress($event)"
+            placeholder="Add a new todo..."
+            class="todo-input"
+            aria-describedby="todo-input-help">
+          <div id="todo-input-help" class="sr-only">
+            Press Enter or click Add button to create a new todo item
+          </div>
+        </div>
+        
+        <div class="form-controls" role="group" aria-label="Todo creation options">
+          <!-- Date Picker Button -->
+          <div class="date-picker-container">
+            <button 
+              class="control-btn date-btn"
+              [class.active]="newTodoDueDate() || showDatePicker()"
+              (click)="toggleDatePicker()"
+              [attr.aria-expanded]="showDatePicker()"
+              aria-haspopup="dialog"
+              [attr.aria-label]="newTodoDueDate() ? 'Due date set to ' + formatDate(newTodoDueDate()) + '. Click to change.' : 'Set due date'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span *ngIf="newTodoDueDate()">{{ formatDate(newTodoDueDate()) }}</span>
+              <span *ngIf="!newTodoDueDate()" class="sr-only">No due date set</span>
+            </button>
+            
+            <!-- Calendar Popup -->
+            <div class="calendar-popup" 
+                 [class.show]="showDatePicker()"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-label="Date picker calendar"
+                 [attr.aria-hidden]="!showDatePicker()">
+              <div class="calendar-header">
+                <h4 id="calendar-month-year">{{ getCurrentMonthYear() }}</h4>
+                <button class="clear-date-btn" 
+                        (click)="clearDueDate()" 
+                        *ngIf="newTodoDueDate()"
+                        aria-label="Clear due date">
+                  Clear
+                </button>
+              </div>
+              <div class="calendar-grid" 
+                   role="grid" 
+                   aria-labelledby="calendar-month-year">
+                <div class="calendar-day-header" role="columnheader">Sun</div>
+                <div class="calendar-day-header" role="columnheader">Mon</div>
+                <div class="calendar-day-header" role="columnheader">Tue</div>
+                <div class="calendar-day-header" role="columnheader">Wed</div>
+                <div class="calendar-day-header" role="columnheader">Thu</div>
+                <div class="calendar-day-header" role="columnheader">Fri</div>
+                <div class="calendar-day-header" role="columnheader">Sat</div>
+                
+                <button 
+                  *ngFor="let day of generateCalendarDays()"
+                  class="calendar-day"
+                  [class.other-month]="!day.isCurrentMonth"
+                  [class.selected]="newTodoDueDate() === day.date"
+                  (click)="setDueDate(day.date)"
+                  role="gridcell"
+                  [attr.aria-label]="getCalendarDayAriaLabel(day)"
+                  [attr.aria-selected]="newTodoDueDate() === day.date">
+                  {{ day.day }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Priority Selector -->
+          <div class="priority-container">
+            <label for="priority-select" class="sr-only">Select priority level</label>
+            <select 
+              id="priority-select"
+              [(ngModel)]="newTodoPriority"
+              class="priority-select"
+              aria-describedby="priority-help">
+              <option value="C">Priority C (Low)</option>
+              <option value="B">Priority B (Medium)</option>
+              <option value="A">Priority A (High)</option>
+            </select>
+            <div id="priority-help" class="sr-only">
+              Choose the priority level for this todo item
+            </div>
+            <svg class="priority-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="12" cy="5" r="1"></circle>
+              <circle cx="12" cy="19" r="1"></circle>
+            </svg>
+          </div>
+
+          <!-- Action Buttons -->
+          <button 
+            class="control-btn add-btn"
+            (click)="addTodo()"
+            [disabled]="!newTodoText().trim()"
+            [attr.aria-label]="newTodoText().trim() ? 'Add todo: ' + newTodoText() : 'Add todo (enter text first)'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Add
+          </button>
+          
+          <button 
+            class="control-btn cancel-btn"
+            (click)="resetForm()"
+            aria-label="Cancel and clear form">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            Cancel
+          </button>
+        </div>
+      </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Live region for announcements -->
+  <div aria-live="polite" aria-atomic="true" class="sr-only" id="announcements">
+    {{ announcement() }}
+  </div>
+</div>
