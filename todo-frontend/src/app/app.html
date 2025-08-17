@@ -529,6 +529,87 @@
     </div>
   </main>
 
+  <!-- Settings Modal -->
+  <div class="modal-overlay" 
+       *ngIf="showSettingsModal()"
+       (click)="closeSettingsModal()"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="settings-title">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2 id="settings-title">Settings</h2>
+        <button class="modal-close" 
+                (click)="closeSettingsModal()"
+                aria-label="Close settings modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="settings-sidebar">
+          <nav aria-label="Settings navigation">
+            <ul>
+              <li>
+                <button 
+                  [class.active]="selectedSettingsTab() === 'theme'"
+                  (click)="selectSettingsTab('theme')"
+                  aria-label="Theme settings">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                  </svg>
+                  Theme
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        
+        <div class="settings-content">
+          <div *ngIf="selectedSettingsTab() === 'theme'" class="theme-settings">
+            <h3>Choose Theme Color</h3>
+            <p class="theme-description">Select an accent color for your todo app. The interface will remain mostly white with your chosen color appearing in highlights and accents.</p>
+            
+            <div class="theme-colors" role="radiogroup" aria-label="Theme color options">
+              <button 
+                *ngFor="let theme of predefinedThemes"
+                class="theme-color-option"
+                [class.selected]="customThemeColor() === theme.color"
+                [style.background-color]="theme.color"
+                (click)="selectThemeColor(theme.color)"
+                role="radio"
+                [attr.aria-checked]="customThemeColor() === theme.color"
+                [attr.aria-label]="'Select ' + theme.name + ' theme'">
+                <span class="theme-name">{{ theme.name }}</span>
+                <div class="color-preview" [style.background-color]="theme.color"></div>
+                <svg *ngIf="customThemeColor() === theme.color" 
+                     class="check-icon" 
+                     viewBox="0 0 24 24" 
+                     fill="none" 
+                     stroke="white" 
+                     stroke-width="3" 
+                     aria-hidden="true">
+                  <polyline points="20,6 9,17 4,12"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Live region for announcements -->
   <div aria-live="polite" aria-atomic="true" class="sr-only" id="announcements">
     {{ announcement() }}

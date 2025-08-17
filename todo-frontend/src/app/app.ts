@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, computed } from '@angular/core';
+import { Component, OnInit, signal, computed, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
@@ -39,8 +39,19 @@ export class App implements OnInit {
   draggedTodoId = signal<string | null>(null);
   announcement = signal('');
   sidebarFilter = signal<'all' | 'scheduled' | 'unscheduled'>('all');
+  showSettingsModal = signal(false);
+  selectedSettingsTab = signal<'theme'>('theme');
+  customThemeColor = signal('#ef4444');
 
   private apiUrl = environment.apiUrl;
+
+  predefinedThemes = [
+    { name: 'Tomato Red', color: '#ef4444', id: 'tomato' },
+    { name: 'Ocean Blue', color: '#3b82f6', id: 'blue' },
+    { name: 'Mint Green', color: '#10b981', id: 'mint' },
+    { name: 'Lavender Purple', color: '#8b5cf6', id: 'lavender' },
+    { name: 'Sunset Orange', color: '#f59e0b', id: 'sunset' }
+  ];
 
   filteredTodos = computed(() => {
     let filtered = this.todos();
@@ -78,6 +89,7 @@ export class App implements OnInit {
 
   ngOnInit() {
     this.loadTodos();
+    this.applyCustomTheme(this.customThemeColor());
   }
 
   private initializeTheme() {
@@ -228,6 +240,49 @@ export class App implements OnInit {
 
   toggleProfileDropdown() {
     this.showProfileDropdown.update(show => !show);
+  }
+
+  openSettingsModal() {
+    this.showSettingsModal.set(true);
+    this.showProfileDropdown.set(false);
+  }
+
+  closeSettingsModal() {
+    this.showSettingsModal.set(false);
+  }
+
+  selectSettingsTab(tab: 'theme') {
+    this.selectedSettingsTab.set(tab);
+  }
+
+  selectThemeColor(color: string) {
+    this.customThemeColor.set(color);
+    this.applyCustomTheme(color);
+  }
+
+  applyCustomTheme(color: string) {
+    const root = document.documentElement;
+    root.style.setProperty('--accent-color', color);
+    root.style.setProperty('--accent-hover', this.adjustColorBrightness(color, -10));
+    root.style.setProperty('--accent-light', this.adjustColorBrightness(color, 90));
+  }
+
+  adjustColorBrightness(hex: string, percent: number): string {
+    const num = parseInt(hex.replace('#', ''), 16);
+    const amt = Math.round(2.55 * percent);
+    const R = (num >> 16) + amt;
+    const G = (num >> 8 & 0x00FF) + amt;
+    const B = (num & 0x0000FF) + amt;
+    return '#' + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+      (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+      (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onKeyDown(event: KeyboardEvent) {
+    if (event.key === 'Escape' && this.showSettingsModal()) {
+      this.closeSettingsModal();
+    }
   }
 
   selectTodo(todoId: string) {
